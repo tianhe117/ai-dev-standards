@@ -1,25 +1,115 @@
 # AI-Dev-Standards
 
-面向个人开发者和小团队的通用 AI 辅助软件开发规范。项目可根据协作方式、技术栈和改动规模选用相应章节。首批实践场景是使用 Python 开发、通过 Docker 部署的 Web 工具。
+面向个人开发者和小团队的 AI 辅助软件开发规范。项目可以根据改动规模、协作方式和技术栈选用相应章节。
 
-**当前阶段为框架规划，尚未发布正式规范。** 已有的 [AI 辅助软件开发规范 V0.1 草案](standards/l1-general/ai-assisted-development.md) 是首轮评审的起点。
+本项目计划采用可裁剪的 V 模型。开发者负责确认核心需求、交互原型和验收结果，AI 协助分解需求、设计、实现和验证。各阶段的交付物通过需求编号和验证记录关联，便于检查遗漏和评估变更影响。
 
-准备在项目中试用时，先阅读[规范选用与项目接入指南](guides/project-integration.md)，再用[项目规范声明模板](templates/standards.md)记录选用范围和版本。
+**当前处于框架规划阶段，尚未发布正式规范。** 总则与 L1 已列出提纲，L2 已列出待编写的主题。现有提纲仅供讨论和选用规划。
 
-## 规范目录
+## 规范体系
 
-| 层级 | 适用场景 | 当前状态 |
+- **了解规范体系**　先看[规范体系总则](standards/overview.md)，了解分层、约束程度、裁剪及版本管理的讨论范围。
+- **参与编写与评审**　从 [L1 通用软件工程规范](standards/l1-general/README.md)开始，按目录顺序逐份讨论。L1 可独立使用，适用于不同技术栈。
+- **选择技术专项**　L2 按技术栈组织，首个方向为 [Python Web 开发](standards/l2-technical/python-web/README.md)。项目专属规则由各项目维护。
+- **在项目中试用**　按[快速开始](#快速开始)引入规范，后续升级与回退请参阅[规范版本管理](#规范版本管理)。
+
+## 仓库结构
+
+```text
+ai-dev-standards/
+├── README.md                   # 项目介绍、规范索引与接入指南
+├── AGENTS.md                   # 维护本仓库时的 AI 协作约定
+├── standards/                  # 规范正文
+│   ├── overview.md             # 规范体系总则
+│   ├── l1-general/             # 通用软件工程规范
+│   └── l2-technical/           # 技术专项规范
+│       └── python-web/         # Python Web 开发规范
+├── templates/                  # 可复用的文档和工程模板
+├── skills/                     # AI 执行任务的步骤
+├── tools/                      # 自动化检查工具
+└── examples/                   # 项目实践示例
+```
+
+## L1 编写与评审顺序
+
+| 顺序 | 规范 | 主要讨论内容 |
 | --- | --- | --- |
-| [L1 通用软件工程](standards/l1-general/README.md) | 各类软件项目，按改动规模选用 | 已有流程草案，待分章评审 |
-| [L2 Python Web 开发](standards/l2-python-web/README.md) | 独立运行的 Python Web 工具 | 待编写 |
+| 1 | [开发流程与 AI 协作](standards/l1-general/process.md) | 生命周期、职责分工、人工确认节点与流程裁剪 |
+| 2 | [软件计划管理](standards/l1-general/planning.md) | 开发、验证、测试与质量保证计划 |
+| 3 | [需求工程](standards/l1-general/requirements.md) | 系统需求、软件需求、交互原型与前端需求 |
+| 4 | [软件设计](standards/l1-general/design.md) | 软件架构、概要设计与模块详细设计 |
+| 5 | [软件实现](standards/l1-general/implementation.md) | 编码准备、AI 自检、代码审查与缺陷修复 |
+| 6 | [验证与测试](standards/l1-general/verification.md) | 测试设计前移、验证证据与验收 |
+| 7 | [配置与变更管理](standards/l1-general/management.md) | 基线、双向追溯、变更影响与迭代维护 |
 
-L1 可独立使用，L2 在 L1 基础上补充技术约定。项目专属规则由各项目自行维护。
+## 快速开始
 
-## 编写顺序
+接入后，项目成员和 AI 应能从项目根目录的 `STANDARDS.md` 找到同一版本的规范，并判断当前任务适用哪些章节。
 
-1. 评审 L1 流程草案，明确个人开发和小团队协作中的职责分工、AI 交付物及确认节点。
-2. 编写 L2，用独立运行的 Python Web 工具验证规范。首版发布范围为 L1 和 L2。
+### 1. 选择适用规范
+
+先根据任务选择 [L1 通用软件工程规范](standards/l1-general/README.md)，再根据实际使用的技术和功能选择 [L2 Python Web 开发规范](standards/l2-technical/python-web/README.md)。同一项目的不同任务可以采用不同范围。
+
+| 场景 | L1 建议范围 | L2 候选主题 |
+| --- | --- | --- |
+| 修复现有命令行工具的缺陷 | 复现、回归验证、变更记录 | 可省略 |
+| 新建无界面的 Python API 服务 | 需求、接口设计、验证与验收 | Python 编码、接口、配置、自动化测试 |
+| 给现有 Web 应用增加设置页 | 受影响的需求、界面确认、回归验证 | 前端、配置、接口 |
+
+目前[规范体系总则](standards/overview.md)、L1 和 L2 均处于规划阶段。可先登记拟选章节，待正文评审后再决定是否采用。提纲不能直接作为验收依据。项目需要提前确定的规则可写入项目自己的文档。
+
+### 2. 引入规范并固定版本
+
+选择一种方式即可。当前尚无正式发布版本，建议记录完整的 Git 提交号，以便他人复现。
+
+#### 方式一：复制快照
+
+适合先试用少量章节的项目。在规范仓库运行 `git rev-parse HEAD`，从该提交复制所选文档及其引用的文件到项目的 `docs/standards/`。将来源、提交号和复制范围写入项目声明，并将快照一同纳入版本控制。若有本地未提交的改动，先核对快照与所记录的提交是否一致。
+
+#### 方式二：Git 子模块
+
+适合需要长期跟踪规范版本的团队。先确保所有成员和构建环境都能访问规范仓库。在业务项目根目录执行以下命令，将占位符替换为实际值。示例假设 `.standards/` 尚未被占用。
+
+```sh
+git submodule add <规范仓库地址> .standards
+git -C .standards checkout --detach <选定的提交号>
+git -C .standards rev-parse HEAD
+```
+
+将最后一条命令的输出写入项目声明。业务仓库需要提交 `.gitmodules`、`.standards` 的版本指针和项目声明。其他成员拉取项目后运行 `git submodule update --init -- .standards`，再核对提交号。
+
+### 3. 配置 STANDARDS.md
+
+将[项目规范声明模板](templates/standards.md)复制为项目根目录的 `STANDARDS.md`，已有文件时合并。个人项目可自行确认，小团队可按事项记录确认人和评审链接。
+
+例如，一个无界面的 API 服务在试用阶段可以这样填写选用表：
+
+| 文档路径及章节 | 状态 | 适用范围或裁剪原因 |
+| --- | --- | --- |
+| `standards/l1-general/verification.md` | 暂缓 | 拟选用测试执行与结果记录章节，当前按项目测试计划执行 |
+| `standards/l2-technical/python-web/api.md` | 暂缓 | 正文待编写，当前按项目接口文档验收 |
+| `standards/l2-technical/python-web/frontend.md` | 不适用 | 服务没有用户界面 |
+
+### 4. 配置 AGENTS.md
+
+使用 `AGENTS.md` 的项目可将以下内容合并到项目根目录的现有指令中。其他工具可写入对应的项目指令文件。
+
+> 开始任务前，读取项目根目录的 STANDARDS.md，按其中记录的路径和版本查阅与本次任务相关的章节及项目例外。区分试用内容与已采用的要求。若规范缺失、版本不符或与项目约定冲突，指出受影响的事项并交由对应负责人确认。继续处理不受影响的工作。
+
+### 5. 验证接入结果
+
+从一份新检出的业务项目开始，按项目声明定位规范并核对版本。选一个真实任务，请成员或 AI 列出适用章节、项目例外及验证方式。核对结果是否与声明一致，尤其检查暂缓项是否被误用为验收要求。
+
+## 规范版本管理
+
+### 固定版本
+
+在项目声明中记录规范仓库地址、完整提交号和项目内路径。使用快照时同时记录复制范围，使用子模块时核对声明与业务仓库记录的提交号是否一致。
+
+### 升级与回退
+
+升级时先比较新旧版本中已选章节的差异，评估对现有需求、实现和测试的影响。确认后，在同一次项目变更中更新快照或子模块指针、项目声明和验证记录。需要回退时一起恢复这些内容。
 
 ## 配套资源
 
-[模板](templates/README.md)用于统一交付格式。[Skills](skills/README.md)、[示例](examples/README.md)和[工具](tools/README.md)仍在规划中。
+[模板](templates/README.md)目前提供项目规范声明。[AI 技能](skills/README.md)、[自动化工具](tools/README.md)和[实践示例](examples/README.md)仍在规划中。
